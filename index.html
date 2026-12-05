@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&k web Veterna</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-slate-200 selection:text-slate-900">
+
+    <!-- Notifikasi Toast (untuk fitur salin teks) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white text-sm px-4 py-3 rounded-lg shadow-lg flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-message">Teks berhasil disalin ke clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Header Sederhana -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 print:hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Nama Website -->
+            <a href="#" class="text-lg font-bold tracking-tight text-slate-900 hover:text-slate-700 transition-colors">
+                Virtu Eterna
+            </a>
+
+            <!-- Tombol Aksi Cepat -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="copyTerms()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-slate-300" title="Salin seluruh teks">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Salin</span>
+                </button>
+                <button onclick="window.print()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-slate-300" title="Cetak halaman">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span>Cetak</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        
+        <!-- Judul Halaman -->
+        <div class="legal-heading-card mb-10 sm:mb-14 border-b border-slate-200 pb-8">
+            <p class="legal-kicker text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Dokumen Legal</p>
+            <h1 class="legal-title text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
+                Syarat dan Ketentuan Web Veterna
+            </h1>
+            <p class="legal-updated text-sm text-slate-500">
+                Terakhir diperbarui: <span class="legal-date font-medium text-slate-700">28 Desember 2026</span>
+            </p>
+        </div>
+
+        <!-- Layout Grid: Daftar Isi (Kiri/Atas) & Artikel (Kanan) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            
+            <!-- Navigasi Daftar Isi -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm print:hidden">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+                    Daftar Isi
+                </h2>
+                <nav aria-label="Daftar Isi">
+                    <ul id="toc-list" class="space-y-2 text-sm">
+                        <li>
+                            <a href="#pendahuluan" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+                                1. Pendahuluan
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#penggunaan-layanan" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+                                2. Penggunaan Layanan
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#akun-pengguna" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+                                3. Akun Pengguna
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#hak-kekayaan-intelektual" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+                                4. Hak Kekayaan Intelektual
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#batasan-tanggung-jawab" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+                                5. Batasan Tanggung Jawab
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tautan-pihak-ketiga" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+                                6. Tautan Pihak Ketiga
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#perubahan-syarat" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+                                7. Perubahan Syarat
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#hukum-yang-berlaku" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+                                8. Hukum yang Berlaku
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#kontak" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+                                9. Hubungi Kami
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Isi Dokumen Syarat dan Ketentuan -->
+            <article id="terms-content" class="lg:col-span-8 bg-white p-6 sm:p-10 rounded-xl border border-slate-200/80 shadow-sm space-y-10 leading-relaxed text-slate-600">
+                
+                <!-- Bagian 1: Pendahuluan -->
+                <section id="pendahuluan" class="scroll-mt-24">
+                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
+                        1. Pendahuluan
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <p>
+                            Selamat datang di <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong>. Syarat dan Ketentuan ini mengatur akses dan penggunaan Anda atas situs web <span class="text-slate-800">[Alamat URL Website, misal: www.contohwebsite.com]</span> beserta seluruh layanan, fitur, dan konten yang tersedia di dalamnya.
+                        </p>
+                        <p>
+                            Dengan mengakses atau menggunakan layanan kami, Anda menyatakan bahwa Anda telah membaca, memahami, dan menyetujui untuk terikat oleh Syarat dan Ketentuan ini. Jika Anda tidak menyetujui bagian mana pun dari ketentuan ini, Anda tidak diperkenankan untuk menggunakan layanan kami.
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-slate-100">
+
+                <!-- Bagian 2: Penggunaan Layanan -->
+                <section id="penggunaan-layanan" class="scroll-mt-24">
+                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
+                        2. Penggunaan Layanan
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <p>
+                            Anda setuju untuk menggunakan layanan <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong> hanya untuk tujuan yang sah secara hukum dan sesuai dengan ketentuan yang berlaku. Dalam menggunakan layanan kami, Anda dilarang untuk:
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-600">
+                            <li>Melanggar peraturan perundang-undangan lokal, nasional, maupun internasional yang berlaku.</li>
+                            <li>Mengirimkan, mengunggah, atau mendistribusikan materi yang mengandung virus, malware, atau kode berbahaya lainnya.</li>
+                            <li>Melakukan tindakan yang dapat merusak, menonaktifkan, membebani, atau mengganggu server dan jaringan kami.</li>
+                            <li>Mencoba mendapatkan akses tidak sah ke bagian mana pun dari layanan, akun pengguna lain, atau sistem komputer yang terhubung.</li>
+                            <li>Mengumpulkan data pengguna lain tanpa persetujuan tertulis dari pihak yang bersangkutan.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="border-slate-100">
+
+                <!-- Bagian 3: Akun Pengguna -->
+                <section id="akun-pengguna" class="scroll-mt-24">
+                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
+                        3. Akun Pengguna
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <p>
+                            Beberapa fitur pada layanan kami mungkin mengharuskan Anda untuk mendaftarkan akun. Anda bertanggung jawab penuh untuk menjaga kerahasiaan informasi akun dan kata sandi Anda, serta membatasi akses ke perangkat Anda.
+                        </p>
+                        <p>
+                            Anda setuju untuk menerima tanggung jawab atas semua aktivitas yang terjadi di bawah akun Anda. Harap segera memberi tahu kami melalui <span class="text-slate-800">[Email Kontak]</span> jika Anda mencurigai adanya penggunaan tidak sah atau pelanggaran keamanan terhadap akun Anda.
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-slate-100">
+
+                <!-- Bagian 4: Hak Kekayaan Intelektual -->
+                <section id="hak-kekayaan-intelektual" class="scroll-mt-24">
+                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
+                        4. Hak Kekayaan Intelektual
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <p>
+                            Seluruh konten, fitur, fungsionalitas, teks, grafik, logo, ikon, gambar, klip audio, perangkat lunak, dan kode sumber yang terdapat di <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong> adalah milik eksklusif <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong> atau pemberi lisensinya, dan dilindungi oleh undang-undang hak cipta, merek dagang, serta hukum kekayaan intelektual lainnya.
+                        </p>
+                        <p>
+                            Anda tidak diperkenankan menyalin, memodifikasi, mendistribusikan, menjual, atau menyewakan bagian mana pun dari layanan atau konten kami tanpa izin tertulis sebelumnya dari kami.
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-slate-100">
+
+                <!-- Bagian 5: Batasan Tanggung Jawab -->
+                <section id="batasan-tanggung-jawab" class="scroll-mt-24">
+                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
+                        5. Batasan Tanggung Jawab
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <p>
+                            Layanan kami disediakan sebagaimana adanya ("as is") dan sebagaimana tersedia ("as available") tanpa jaminan dalam bentuk apa pun, baik tersurat maupun tersirat. Kami tidak menjamin bahwa layanan akan selalu bebas dari gangguan, tepat waktu, aman, atau bebas dari kesalahan.
+                        </p>
+                        <p>
+                            Sejauh diizinkan oleh hukum yang berlaku, <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong> beserta direksi, karyawan, dan afiliasinya tidak bertanggung jawab atas kerugian tidak langsung, insidental, khusus, konsekuensial, atau kerugian keuntungan/data yang timbul akibat penggunaan atau ketidakmampuan Anda dalam menggunakan layanan kami.
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-slate-100">
+
+                <!-- Bagian 6: Tautan Pihak Ketiga -->
+                <section id="tautan-pihak-ketiga" class="scroll-mt-24">
+                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
+                        6. Tautan Pihak Ketiga
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <p>
+                            Situs web kami dapat memuat tautan ke situs web atau layanan pihak ketiga yang tidak dimiliki atau dikendalikan oleh <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong>. Kami tidak memiliki kendali atas, dan tidak bertanggung jawab atas konten, kebijakan privasi, atau praktik dari situs web pihak ketiga mana pun.
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-slate-100">
+
+                <!-- Bagian 7: Perubahan Syarat -->
+                <section id="perubahan-syarat" class="scroll-mt-24">
+                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
+                        7. Perubahan Syarat
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <p>
+                            Kami berhak, atas kebijakan kami sendiri, untuk mengubah atau mengganti Syarat dan Ketentuan ini kapan saja. Jika revisi bersifat material, kami akan berupaya memberikan pemberitahuan setidaknya <span class="text-slate-800">[Jumlah Hari, misal: 14 hari]</span> sebelum ketentuan baru mulai berlaku melalui situs web atau email terdaftar Anda.
+                        </p>
+                        <p>
+                            Dengan terus mengakses atau menggunakan layanan kami setelah perubahan tersebut berlaku, Anda setuju untuk terikat oleh syarat yang telah direvisi.
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-slate-100">
+
+                <!-- Bagian 8: Hukum yang Berlaku -->
+                <section id="hukum-yang-berlaku" class="scroll-mt-24">
+                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
+                        8. Hukum yang Berlaku
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <p>
+                            Syarat dan Ketentuan ini diatur dan ditafsirkan sesuai dengan hukum Negara Kesatuan Republik Indonesia, tanpa memperhatikan pertentangan ketentuan hukumnya. Setiap sengketa yang timbul dari atau berkaitan dengan ketentuan ini akan diselesaikan secara musyawarah atau melalui yurisdiksi pengadilan di <span class="text-slate-800">[Kota/Wilayah Pengadilan, misal: Jakarta Selatan]</span>.
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-slate-100">
+
+                <!-- Bagian 9: Hubungi Kami -->
+                <section id="kontak" class="scroll-mt-24">
+                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
+                        9. Hubungi Kami
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <p>
+                            Jika Anda memiliki pertanyaan, masukan, atau memerlukan klarifikasi mengenai Syarat dan Ketentuan ini, silakan hubungi kami melalui informasi kontak berikut:
+                        </p>
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-4 space-y-2 text-sm">
+                            <p><span class="font-medium text-slate-800">Nama Perusahaan:</span> [Nama Website/Perusahaan]</p>
+                            <p><span class="font-medium text-slate-800">Email:</span> <a href="mailto:[Email Kontak]" class="text-slate-900 underline decoration-slate-400 hover:decoration-slate-900">[Email Kontak]</a></p>
+                            <p><span class="font-medium text-slate-800">Alamat:</span> [Alamat Lengkap Perusahaan]</p>
+                        </div>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="border-t border-slate-200 bg-white mt-12 py-8 print:hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+            <p>&copy; <span id="current-year">2026</span> [Nama Website/Perusahaan]. Hak cipta dilindungi undang-undang.</p>
+            <div class="flex items-center gap-6">
+                <a href="#" class="hover:text-slate-800 transition-colors">Beranda</a>
+                <a href="#" class="hover:text-slate-800 transition-colors">Kebijakan Privasi</a>
+                <a href="#kontak" class="hover:text-slate-800 transition-colors">Kontak</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script untuk Interaktivitas Ringan -->
+    <script>
+        // Set tahun berjalan secara otomatis pada footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Fungsi untuk menyalin seluruh teks Syarat dan Ketentuan
+        function copyTerms() {
+            const contentElement = document.getElementById('terms-content');
+            const textToCopy = contentElement.innerText;
+
+            // Menggunakan textarea sementara agar kompatibel dengan berbagai browser dan iframe
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = textToCopy;
+            tempTextArea.style.position = 'fixed';
+            tempTextArea.style.left = '-9999px';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Teks Syarat & Ketentuan berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin teks. Silakan salin secara manual.');
+            } finally {
+                document.body.removeChild(tempTextArea);
+            }
+        }
+
+        // Fungsi menampilkan notifikasi toast singkat
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Menyoroti item Daftar Isi (Table of Contents) yang sedang aktif saat di-scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('article section');
+            const navLinks = document.querySelectorAll('.toc-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-20% 0px -70% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('bg-slate-100', 'text-slate-900', 'font-medium');
+                            link.classList.add('text-slate-600');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('bg-slate-100', 'text-slate-900', 'font-medium');
+                                link.classList.remove('text-slate-600');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>

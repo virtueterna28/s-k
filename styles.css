@@ -1,0 +1,193 @@
+/* Gaya halaman Syarat dan Ketentuan */
+:root {
+  font-family: Inter, sans-serif;
+  color: #1e293b;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background-image:
+    linear-gradient(125deg, rgba(20, 44, 96, .78), rgba(218, 165, 32, .48)),
+    url("https://res.cloudinary.com/oce0lebd/image/upload/v1796179234/anggota_veternitirs-100kb.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+button, a { font: inherit; }
+a { color: inherit; text-decoration: none; }
+button { border: 0; cursor: pointer; }
+svg { display: block; }
+
+/* Warna */
+.bg-white { background-color: #fff; }
+.bg-slate-50 { background-color: #f8fafc; }
+.bg-slate-100 { background-color: #f1f5f9; }
+.bg-slate-900 { background-color: #0f172a; }
+.text-white { color: #fff; }
+.text-slate-900 { color: #0f172a; }
+.text-slate-800 { color: #1e293b; }
+.text-slate-700 { color: #334155; }
+.text-slate-600 { color: #475569; }
+.text-slate-500 { color: #64748b; }
+.text-slate-400 { color: #94a3b8; }
+.text-emerald-400 { color: #34d399; }
+.selection\:bg-slate-200 ::selection { background: #e2e8f0; }
+.selection\:text-slate-900 ::selection { color: #0f172a; }
+
+/* Tata letak */
+.fixed { position: fixed; }
+.sticky { position: sticky; }
+.top-0 { top: 0; }
+.top-24 { top: 6rem; }
+.bottom-5 { bottom: 1.25rem; }
+.right-5 { right: 1.25rem; }
+.z-30 { z-index: 30; }
+.z-50 { z-index: 50; }
+.max-w-5xl { max-width: 64rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.flex { display: flex; }
+.grid { display: grid; }
+.block { display: block; }
+.inline-flex { display: inline-flex; }
+.hidden { display: none; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.items-start { align-items: start; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: .5rem; }
+.gap-3 { gap: .75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+.grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
+.transform { transform: translateZ(0); }
+.translate-y-20 { transform: translateY(5rem); }
+.opacity-0 { opacity: 0; }
+.pointer-events-none { pointer-events: none; }
+
+/* Ukuran dan jarak */
+.w-4, .h-4 { width: 1rem; height: 1rem; }
+.h-16 { height: 4rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.px-2\.5 { padding-left: .625rem; padding-right: .625rem; }
+.px-3 { padding-left: .75rem; padding-right: .75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-1 { padding-top: .25rem; padding-bottom: .25rem; }
+.py-1\.5 { padding-top: .375rem; padding-bottom: .375rem; }
+.py-3 { padding-top: .75rem; padding-bottom: .75rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.pl-5 { padding-left: 1.25rem; }
+.mb-2 { margin-bottom: .5rem; }
+.mb-3 { margin-bottom: .75rem; }
+.mb-10 { margin-bottom: 2.5rem; }
+.mt-12 { margin-top: 3rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: .5rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem; }
+
+/* Tipografi */
+.font-sans { font-family: Inter, sans-serif; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.text-xs { font-size: .75rem; line-height: 1rem; }
+.text-sm { font-size: .875rem; line-height: 1.25rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.uppercase { text-transform: uppercase; }
+.tracking-tight { letter-spacing: -.025em; }
+.tracking-wider { letter-spacing: .05em; }
+.leading-relaxed { line-height: 1.625; }
+.antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.list-disc { list-style-type: disc; }
+.underline { text-decoration-line: underline; }
+
+/* Bingkai, efek, dan transisi */
+.border { border-width: 1px; border-style: solid; }
+.border-b { border-bottom: 1px solid; }
+.border-t { border-top: 1px solid; }
+.border-slate-100 { border-color: #f1f5f9; }
+.border-slate-200 { border-color: #e2e8f0; }
+.border-slate-200\/80 { border-color: rgba(226, 232, 240, .8); }
+.rounded-lg { border-radius: .5rem; }
+.rounded-xl { border-radius: .75rem; }
+.rounded-md { border-radius: .375rem; }
+.shadow-sm { box-shadow: 0 1px 2px 0 rgb(15 23 42 / .05); }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgb(15 23 42 / .1), 0 4px 6px -4px rgb(15 23 42 / .1); }
+.transition-colors { transition: color .15s, background-color .15s, border-color .15s; }
+.transition-all { transition: all .3s; }
+.duration-300 { transition-duration: .3s; }
+.hover\:text-slate-700:hover { color: #334155; }
+.hover\:text-slate-800:hover { color: #1e293b; }
+.hover\:text-slate-900:hover { color: #0f172a; }
+.hover\:bg-slate-50:hover { background-color: #f8fafc; }
+.hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+.hover\:decoration-slate-900:hover { text-decoration-color: #0f172a; }
+.decoration-slate-400 { text-decoration-color: #94a3b8; }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.focus\:ring-2:focus { box-shadow: 0 0 0 2px #cbd5e1; }
+.focus\:ring-slate-300:focus { --focus-ring: #cbd5e1; }
+
+/* Kotak putih transparan untuk judul dokumen */
+.legal-heading-card {
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, .82);
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .12);
+  backdrop-filter: blur(8px);
+}
+
+/* Aksen biru kerajaan dan emas pada judul dokumen */
+.legal-kicker { color: #b8860b; }
+.legal-title { color: #153e75; }
+.legal-updated { color: #1e4f91; }
+.legal-date { color: #b8860b; }
+
+/* Elemen khusus */
+#toast { transition: transform .3s, opacity .3s; }
+#terms-content { line-height: 1.625; }
+#terms-content p { margin: 0; }
+#terms-content ul { margin-top: 0; margin-bottom: 0; }
+#terms-content strong { font-weight: 500; color: #1e293b; }
+#terms-content hr { border: 0; border-top: 1px solid #f1f5f9; }
+#toc-list { list-style: none; padding: 0; margin: 0; }
+footer { margin-top: 3rem; }
+
+@media (min-width: 640px) {
+  .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .sm\:py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+  .sm\:p-10 { padding: 2.5rem; }
+  .sm\:text-sm { font-size: .875rem; line-height: 1.25rem; }
+  .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:gap-3 { gap: .75rem; }
+  .sm\:gap-4 { gap: 1rem; }
+  .sm\:gap-6 { gap: 1.5rem; }
+  .sm\:mb-14 { margin-bottom: 3.5rem; }
+}
+@media (min-width: 1024px) {
+  .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lg\:col-span-4 { grid-column: span 4 / span 4; }
+  .lg\:col-span-8 { grid-column: span 8 / span 8; }
+  .lg\:gap-12 { gap: 3rem; }
+  .lg\:sticky { position: sticky; }
+  .lg\:top-24 { top: 6rem; }
+}
+@media print {
+  .print\:hidden { display: none !important; }
+  body { background: #fff; }
+  #terms-content { border: 0; box-shadow: none; }
+}
