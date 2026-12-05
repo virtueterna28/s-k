@@ -3,363 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S&k web Veterna</title>
+    <title>Syarat dan Ketentuan | Virtu Eterna</title>
     <link rel="stylesheet" href="styles.css">
-    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-slate-200 selection:text-slate-900">
-
-    <!-- Notifikasi Toast (untuk fitur salin teks) -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" role="status" aria-live="polite">
         <div class="bg-slate-900 text-white text-sm px-4 py-3 rounded-lg shadow-lg flex items-center gap-2">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-            </svg>
+            <span aria-hidden="true">✓</span>
             <span id="toast-message">Teks berhasil disalin ke clipboard!</span>
         </div>
     </div>
 
-    <!-- Header Sederhana -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 print:hidden">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- Brand / Nama Website -->
-            <a href="#" class="text-lg font-bold tracking-tight text-slate-900 hover:text-slate-700 transition-colors">
-                Virtu Eterna
-            </a>
-
-            <!-- Tombol Aksi Cepat -->
+            <a href="#" class="text-lg font-bold tracking-tight text-slate-900">Virtu Eterna</a>
             <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="copyTerms()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-slate-300" title="Salin seluruh teks">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                    </svg>
-                    <span>Salin</span>
-                </button>
-                <button onclick="window.print()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-slate-300" title="Cetak halaman">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
-                    </svg>
-                    <span>Cetak</span>
-                </button>
+                <button onclick="copyTerms()" type="button" class="action-button" title="Salin seluruh teks">Salin</button>
+                <button onclick="window.print()" type="button" class="action-button" title="Cetak halaman">Cetak</button>
             </div>
         </div>
     </header>
 
-    <!-- Konten Utama -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-        
-        <!-- Judul Halaman -->
-        <div class="legal-heading-card mb-10 sm:mb-14 border-b border-slate-200 pb-8">
-            <p class="legal-kicker text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Dokumen Legal</p>
-            <h1 class="legal-title text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
-                Syarat dan Ketentuan Web Veterna
-            </h1>
-            <p class="legal-updated text-sm text-slate-500">
-                Terakhir diperbarui: <span class="legal-date font-medium text-slate-700">28 Desember 2026</span>
-            </p>
+        <div class="legal-heading-card mb-10 sm:mb-14">
+            <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <p class="legal-kicker text-xs font-semibold uppercase tracking-wider mb-2">Artistik &amp; BTS Virtu Eterna</p>
+            <h1 class="legal-title text-3xl sm:text-4xl font-bold tracking-tight mb-3">Syarat dan Ketentuan Website Veterna</h1>
+            <p class="legal-updated text-sm">Developer: <span class="font-medium">Abhipraya Damas Okta Ardana</span></p>
+            <p class="legal-updated text-sm">Tanggal: <span class="legal-date font-medium">28 Desember 2026</span></p>
         </div>
 
-        <!-- Layout Grid: Daftar Isi (Kiri/Atas) & Artikel (Kanan) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            
-            <!-- Navigasi Daftar Isi -->
             <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm print:hidden">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-                    Daftar Isi
-                </h2>
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Daftar Isi</h2>
                 <nav aria-label="Daftar Isi">
                     <ul id="toc-list" class="space-y-2 text-sm">
-                        <li>
-                            <a href="#pendahuluan" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-                                1. Pendahuluan
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#penggunaan-layanan" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-                                2. Penggunaan Layanan
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#akun-pengguna" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-                                3. Akun Pengguna
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#hak-kekayaan-intelektual" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-                                4. Hak Kekayaan Intelektual
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#batasan-tanggung-jawab" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-                                5. Batasan Tanggung Jawab
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#tautan-pihak-ketiga" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-                                6. Tautan Pihak Ketiga
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#perubahan-syarat" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-                                7. Perubahan Syarat
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#hukum-yang-berlaku" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-                                8. Hukum yang Berlaku
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#kontak" class="toc-link block py-1 px-2.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
-                                9. Hubungi Kami
-                            </a>
-                        </li>
+                        <li><a href="#definisi" class="toc-link">1. Definisi</a></li>
+                        <li><a href="#etika-interaksi" class="toc-link">2. Etika Interaksi</a></li>
+                        <li><a href="#perlindungan-data" class="toc-link">3. Perlindungan Data Pribadi</a></li>
+                        <li><a href="#hak-kekayaan-intelektual" class="toc-link">4. Hak Kekayaan Intelektual</a></li>
+                        <li><a href="#akses-terbatas" class="toc-link">5. Akses Terbatas</a></li>
+                        <li><a href="#dukungan-donasi" class="toc-link">6. Dukungan Developer &amp; Donasi</a></li>
+                        <li><a href="#ketersediaan-layanan" class="toc-link">7. Ketersediaan Layanan</a></li>
+                        <li><a href="#pelaporan-kendala" class="toc-link">8. Pelaporan Kendala &amp; Kontak</a></li>
+                        <li><a href="#hukum-perubahan" class="toc-link">9. Hukum &amp; Perubahan Ketentuan</a></li>
                     </ul>
                 </nav>
             </aside>
 
-            <!-- Isi Dokumen Syarat dan Ketentuan -->
             <article id="terms-content" class="lg:col-span-8 bg-white p-6 sm:p-10 rounded-xl border border-slate-200/80 shadow-sm space-y-10 leading-relaxed text-slate-600">
-                
-                <!-- Bagian 1: Pendahuluan -->
-                <section id="pendahuluan" class="scroll-mt-24">
-                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
-                        1. Pendahuluan
-                    </h2>
-                    <div class="space-y-4 text-sm sm:text-base">
-                        <p>
-                            Selamat datang di <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong>. Syarat dan Ketentuan ini mengatur akses dan penggunaan Anda atas situs web <span class="text-slate-800">[Alamat URL Website, misal: www.contohwebsite.com]</span> beserta seluruh layanan, fitur, dan konten yang tersedia di dalamnya.
-                        </p>
-                        <p>
-                            Dengan mengakses atau menggunakan layanan kami, Anda menyatakan bahwa Anda telah membaca, memahami, dan menyetujui untuk terikat oleh Syarat dan Ketentuan ini. Jika Anda tidak menyetujui bagian mana pun dari ketentuan ini, Anda tidak diperkenankan untuk menggunakan layanan kami.
-                        </p>
-                    </div>
+                <div class="opening-greeting">
+                    <p><strong>Assalamu’alaikum warahmatullahi wabarakatuh.</strong></p>
+                    <p>Segala puji bagi Allah Subhanahu wa Ta’ala yang telah melimpahkan nikmat iman, Islam, serta ukhuwah di antara kita bersama. Shalawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Muhammad Shallallahu ‘alaihi wa sallam, beserta keluarga, sahabat, dan seluruh pengikutnya hingga akhir zaman.</p>
+                    <p>Sebagai bentuk ikhtiar dalam menjaga tali silaturahmi, mempererat ukhuwah, serta mewujudkan pengelolaan amanah Angkatan yang tertib dan transparan, Tim BTS dan Artistik Veterna menghadirkan platform website resmi <a href="https://web.virtueterna28.workes.dev" target="_blank" rel="noopener noreferrer">web.virtueterna28.workes.dev</a>. Dengan mengakses dan menggunakan layanan di website ini, Anda menyatakan telah membaca, memahami, dan menyetujui untuk terikat dengan seluruh Syarat dan Ketentuan berikut.</p>
+                </div>
+
+                <hr class="border-slate-100">
+                <section id="definisi" class="scroll-mt-24">
+                    <h2>1. Definisi</h2>
+                    <ol class="legal-list alpha-list">
+                        <li><strong>Pengelola &amp; Developer</strong> adalah tim pengembang resmi Website (Abhipraya Damas Okta Ardana beserta Artistik dan BTS Veterna 28) dan penggerak Angkatan Virtu Eterna.</li>
+                        <li><strong>Anggota Veterna</strong> adalah seluruh santri dan alumni Angkatan ke-28 SMA Ar-Rohmah Putra Malang (2024–2027).</li>
+                        <li><strong>Pengunjung</strong> adalah setiap individu yang mengakses Website ini, meliputi anggota Veterna, dewan asatidz, orang tua/wali santri, maupun masyarakat umum.</li>
+                        <li><strong>Layanan &amp; Fitur</strong> mencakup seluruh halaman dan subsistem dalam Website, termasuk Beranda, Galeri, Outfit, Storyboard, Leadership, Members, V-Cloud, Hall of Fame, Veternews, serta komentar.</li>
+                    </ol>
                 </section>
 
                 <hr class="border-slate-100">
-
-                <!-- Bagian 2: Penggunaan Layanan -->
-                <section id="penggunaan-layanan" class="scroll-mt-24">
-                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
-                        2. Penggunaan Layanan
-                    </h2>
-                    <div class="space-y-4 text-sm sm:text-base">
-                        <p>
-                            Anda setuju untuk menggunakan layanan <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong> hanya untuk tujuan yang sah secara hukum dan sesuai dengan ketentuan yang berlaku. Dalam menggunakan layanan kami, Anda dilarang untuk:
-                        </p>
-                        <ul class="list-disc pl-5 space-y-2 text-slate-600">
-                            <li>Melanggar peraturan perundang-undangan lokal, nasional, maupun internasional yang berlaku.</li>
-                            <li>Mengirimkan, mengunggah, atau mendistribusikan materi yang mengandung virus, malware, atau kode berbahaya lainnya.</li>
-                            <li>Melakukan tindakan yang dapat merusak, menonaktifkan, membebani, atau mengganggu server dan jaringan kami.</li>
-                            <li>Mencoba mendapatkan akses tidak sah ke bagian mana pun dari layanan, akun pengguna lain, atau sistem komputer yang terhubung.</li>
-                            <li>Mengumpulkan data pengguna lain tanpa persetujuan tertulis dari pihak yang bersangkutan.</li>
-                        </ul>
-                    </div>
+                <section id="etika-interaksi" class="scroll-mt-24">
+                    <h2>2. Etika Interaksi pada “Suara Warga Istana” (Komentar)</h2>
+                    <ol class="legal-list alpha-list">
+                        <li>Website menyediakan fitur interaktif Suara Warga Istana bagi Pengguna untuk mengirimkan pesan, cerita, maupun doa bagi keluarga besar Veterna.</li>
+                        <li>Sebagaimana tercantum pada kolom pesan, komentar atau pesan yang telah dikirimkan tidak dapat dihapus secara mandiri oleh Pengguna. Harap periksa kembali isi pesan sebelum mengirimkannya.</li>
+                        <li>Setiap komentar, pesan kesan, tulisan, atau foto yang diunggah melalui akun pengguna menjadi tanggung jawab penuh pemilik akun tersebut.</li>
+                        <li>Pengguna wajib menjaga adab islami, kesantunan bahasa, serta menjunjung tinggi ukhuwah dan nama baik Angkatan Veterna dan Ar-Rohmah Putra Malang.</li>
+                        <li>Pengguna dilarang keras mengirimkan pesan yang mengandung unsur SARA, ujaran kebencian, perundungan (bullying), atau kalimat yang merendahkan martabat sesama anggota Veterna, asatidz, maupun lembaga.</li>
+                        <li>Dilarang membagikan konten asusila, pornografi, kekerasan, atau hal-hal yang bertentangan dengan nilai syariat Islam.</li>
+                        <li>Dilarang keras menyebarkan informasi palsu (hoaks), fitnah, promosi komersial tanpa izin (spam), atau tautan berbahaya (phishing).</li>
+                        <li>Pengelola berhak penuh menyaring, menyembunyikan, atau menghapus pesan dari sistem database apabila dinilai melanggar etika dan ketentuan di atas.</li>
+                    </ol>
                 </section>
 
                 <hr class="border-slate-100">
-
-                <!-- Bagian 3: Akun Pengguna -->
-                <section id="akun-pengguna" class="scroll-mt-24">
-                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
-                        3. Akun Pengguna
-                    </h2>
-                    <div class="space-y-4 text-sm sm:text-base">
-                        <p>
-                            Beberapa fitur pada layanan kami mungkin mengharuskan Anda untuk mendaftarkan akun. Anda bertanggung jawab penuh untuk menjaga kerahasiaan informasi akun dan kata sandi Anda, serta membatasi akses ke perangkat Anda.
-                        </p>
-                        <p>
-                            Anda setuju untuk menerima tanggung jawab atas semua aktivitas yang terjadi di bawah akun Anda. Harap segera memberi tahu kami melalui <span class="text-slate-800">[Email Kontak]</span> jika Anda mencurigai adanya penggunaan tidak sah atau pelanggaran keamanan terhadap akun Anda.
-                        </p>
-                    </div>
+                <section id="perlindungan-data" class="scroll-mt-24">
+                    <h2>3. Perlindungan Data Pribadi &amp; Direktori Kader (Members)</h2>
+                    <ol class="legal-list alpha-list">
+                        <li>Halaman Members, Leadership, dan Hall of Fame menampilkan informasi mengenai profil kader, kelas, kamar, halaqoh, sebaran wilayah, serta rekam jejak prestasi santri Veterna 28.</li>
+                        <li>Data tersebut dipublikasikan semata-mata untuk kepentingan dokumentasi angkatan, mempererat tali silaturahmi, dan apresiasi karya santri.</li>
+                        <li>Apabila terdapat anggota Veterna atau pihak yang menghendaki pembaruan atau pembatasan tampilan data pribadi pada direktori, silakan mengajukan permohonan melalui kontak resmi Developer.</li>
+                        <li>Seluruh informasi, foto, dan direktori anggota dalam website ini disediakan semata-mata untuk tujuan kenang-kenangan, menyambung silaturahmi, dan memperluas jaringan kebaikan/profesional antaranggota.</li>
+                        <li>Dilarang keras menyalin, mengunduh secara massal (scraping), memodifikasi foto, menyebarluaskan tangkapan layar (screenshot) profil anggota ke media sosial atau pihak luar tanpa izin, maupun menggunakan data kontak anggota untuk spam, penipuan, dan promosi komersial.</li>
+                    </ol>
                 </section>
 
                 <hr class="border-slate-100">
-
-                <!-- Bagian 4: Hak Kekayaan Intelektual -->
                 <section id="hak-kekayaan-intelektual" class="scroll-mt-24">
-                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
-                        4. Hak Kekayaan Intelektual
-                    </h2>
-                    <div class="space-y-4 text-sm sm:text-base">
-                        <p>
-                            Seluruh konten, fitur, fungsionalitas, teks, grafik, logo, ikon, gambar, klip audio, perangkat lunak, dan kode sumber yang terdapat di <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong> adalah milik eksklusif <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong> atau pemberi lisensinya, dan dilindungi oleh undang-undang hak cipta, merek dagang, serta hukum kekayaan intelektual lainnya.
-                        </p>
-                        <p>
-                            Anda tidak diperkenankan menyalin, memodifikasi, mendistribusikan, menjual, atau menyewakan bagian mana pun dari layanan atau konten kami tanpa izin tertulis sebelumnya dari kami.
-                        </p>
-                    </div>
+                    <h2>4. Hak Kekayaan Intelektual &amp; Aset Digital</h2>
+                    <ol class="legal-list alpha-list">
+                        <li>Seluruh identitas visual dan karya kreatif di dalam Website, termasuk nama Virtu Eterna (Veterna), logo bintang biru, maskot Burung Hantu Putih (beserta model 3D), desain antarmuka Website, artikel Veternews, ilustrasi Storyboard, serta dokumentasi foto/video pada Galeri dan Outfit merupakan hak cipta milik Virtu Eterna 28 dan dilindungi oleh hukum dan undang-undang hak cipta yang berlaku.</li>
+                        <li>Pihak luar dilarang mengunduh, memodifikasi, mencetak ulang, atau menggunakan logo, maskot, maupun identitas Veterna untuk kepentingan komersial tanpa izin tertulis dari Developer.</li>
+                        <li>Foto-foto kebersamaan dan dokumentasi kegiatan angkatan yang dimuat di website hanya boleh digunakan untuk keperluan pribadi anggota dan dilarang dikomersialkan atau dipublikasikan ulang secara tidak pantas.</li>
+                    </ol>
                 </section>
 
                 <hr class="border-slate-100">
-
-                <!-- Bagian 5: Batasan Tanggung Jawab -->
-                <section id="batasan-tanggung-jawab" class="scroll-mt-24">
-                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
-                        5. Batasan Tanggung Jawab
-                    </h2>
-                    <div class="space-y-4 text-sm sm:text-base">
-                        <p>
-                            Layanan kami disediakan sebagaimana adanya ("as is") dan sebagaimana tersedia ("as available") tanpa jaminan dalam bentuk apa pun, baik tersurat maupun tersirat. Kami tidak menjamin bahwa layanan akan selalu bebas dari gangguan, tepat waktu, aman, atau bebas dari kesalahan.
-                        </p>
-                        <p>
-                            Sejauh diizinkan oleh hukum yang berlaku, <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong> beserta direksi, karyawan, dan afiliasinya tidak bertanggung jawab atas kerugian tidak langsung, insidental, khusus, konsekuensial, atau kerugian keuntungan/data yang timbul akibat penggunaan atau ketidakmampuan Anda dalam menggunakan layanan kami.
-                        </p>
-                    </div>
+                <section id="akses-terbatas" class="scroll-mt-24">
+                    <h2>5. Akses Terbatas (V-Cloud &amp; Web Keanggotaan)</h2>
+                    <ol class="legal-list alpha-list">
+                        <li>Fitur V-Cloud (“Only Vens”) dan Web Keanggotaan ditujukan secara khusus untuk penyimpanan memori internal dan database kekerabatan santri Veterna 28.</li>
+                        <li>Akses diberikan secara terbatas kepada pengurus inti yang ditunjuk resmi (seperti Ketua, Sekretaris, Bendahara, tim Artistik, dan BTS).</li>
+                        <li>Admin wajib menjaga kerahasiaan data pribadi seluruh anggota dan dilarang keras menyalahgunakan hak akses administratif untuk kepentingan pribadi, komersial, atau di luar mandat pengurus angkatan.</li>
+                        <li>Pengguna yang memiliki akses ke ruang khusus tersebut wajib menjaga kerahasiaan data maupun kredensial yang diberikan serta dilarang membagikannya kepada pihak luar.</li>
+                        <li>Pengguna wajib segera melapor kepada Admin apabila menemukan indikasi penyalahgunaan atau akses tidak sah pada akun tertentu.</li>
+                        <li>V-Cloud menyediakan fitur pembayaran kas angkatan melalui QRIS dan pelaporan pembayaran yang telah berhasil kepada bendahara angkatan.</li>
+                        <li>Informasi angkatan diberikan sebagai bentuk koordinasi berbagai acara angkatan dan dapat ditambahkan dengan menghubungi Developer.</li>
+                        <li>Fitur Viting (Veterna Voting) diterbitkan untuk anggota Veterna untuk melakukan pemilihan dan dapat dimodifikasi melalui akun sekretaris V-Cloud.</li>
+                        <li>V-Absensi ditujukan dan dapat diakses oleh penggerak angkatan dan sekretaris kelas untuk memastikan kehadiran anggota Veterna.</li>
+                    </ol>
                 </section>
 
                 <hr class="border-slate-100">
-
-                <!-- Bagian 6: Tautan Pihak Ketiga -->
-                <section id="tautan-pihak-ketiga" class="scroll-mt-24">
-                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
-                        6. Tautan Pihak Ketiga
-                    </h2>
-                    <div class="space-y-4 text-sm sm:text-base">
-                        <p>
-                            Situs web kami dapat memuat tautan ke situs web atau layanan pihak ketiga yang tidak dimiliki atau dikendalikan oleh <strong class="font-medium text-slate-800">[Nama Website/Perusahaan]</strong>. Kami tidak memiliki kendali atas, dan tidak bertanggung jawab atas konten, kebijakan privasi, atau praktik dari situs web pihak ketiga mana pun.
-                        </p>
-                    </div>
+                <section id="dukungan-donasi" class="scroll-mt-24">
+                    <h2>6. Ketentuan Dukungan Developer &amp; Donasi (QRIS)</h2>
+                    <ol class="legal-list alpha-list">
+                        <li>Website menyediakan kanal Dukung Developer melalui metode pembayaran QRIS sebagai bentuk apresiasi sukarela guna mendukung pengembangan karya digital dan pemeliharaan sistem.</li>
+                        <li>Seluruh kontribusi yang diberikan melalui fitur tersebut bersifat sukarela dan tidak mengikat.</li>
+                        <li>Pengguna wajib memastikan pemindaian kode QRIS dilakukan langsung melalui halaman resmi Website ini. Pengelola tidak bertanggung jawab atas segala bentuk transaksi kepada pihak lain yang mengatasnamakan Developer.</li>
+                    </ol>
                 </section>
 
                 <hr class="border-slate-100">
-
-                <!-- Bagian 7: Perubahan Syarat -->
-                <section id="perubahan-syarat" class="scroll-mt-24">
-                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
-                        7. Perubahan Syarat
-                    </h2>
-                    <div class="space-y-4 text-sm sm:text-base">
-                        <p>
-                            Kami berhak, atas kebijakan kami sendiri, untuk mengubah atau mengganti Syarat dan Ketentuan ini kapan saja. Jika revisi bersifat material, kami akan berupaya memberikan pemberitahuan setidaknya <span class="text-slate-800">[Jumlah Hari, misal: 14 hari]</span> sebelum ketentuan baru mulai berlaku melalui situs web atau email terdaftar Anda.
-                        </p>
-                        <p>
-                            Dengan terus mengakses atau menggunakan layanan kami setelah perubahan tersebut berlaku, Anda setuju untuk terikat oleh syarat yang telah direvisi.
-                        </p>
-                    </div>
+                <section id="ketersediaan-layanan" class="scroll-mt-24">
+                    <h2>7. Ketersediaan Layanan &amp; Batasan Tanggung Jawab</h2>
+                    <ol class="legal-list alpha-list">
+                        <li>Website ini dikembangkan secara mandiri menggunakan infrastruktur berbasis web (GitHub dan Cloudflare), dan beberapa fitur (seperti halaman Galeri dan V-Cloud) masih berada dalam tahap pengembangan berkelanjutan (versi beta).</li>
+                        <li>Pengelola berupaya menjaga kenyamanan akses, namun tidak bertanggung jawab atas kendala teknis yang terjadi akibat ketidakstabilan koneksi internet Pengguna, gangguan layanan pihak ketiga, maupun keterlambatan pemuatan media beresolusi tinggi.</li>
+                        <li>Website ini memuat tautan eksternal menuju akun media sosial resmi (<a href="https://www.instagram.com/veterna28/" target="_blank" rel="noopener noreferrer">@veterna28</a>, <a href="https://www.instagram.com/smaarrohmahputra/" target="_blank" rel="noopener noreferrer">@smaarrohmahputra</a>, <a href="https://www.instagram.com/dzakmarr/" target="_blank" rel="noopener noreferrer">@dzakmarr</a>, <a href="https://www.instagram.com/rayfin_cruise/" target="_blank" rel="noopener noreferrer">@rayfin_cruise</a>). Pengelola tidak bertanggung jawab atas kebijakan privasi maupun perubahan sistem pada platform pihak ketiga tersebut.</li>
+                    </ol>
                 </section>
 
                 <hr class="border-slate-100">
-
-                <!-- Bagian 8: Hukum yang Berlaku -->
-                <section id="hukum-yang-berlaku" class="scroll-mt-24">
-                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
-                        8. Hukum yang Berlaku
-                    </h2>
-                    <div class="space-y-4 text-sm sm:text-base">
-                        <p>
-                            Syarat dan Ketentuan ini diatur dan ditafsirkan sesuai dengan hukum Negara Kesatuan Republik Indonesia, tanpa memperhatikan pertentangan ketentuan hukumnya. Setiap sengketa yang timbul dari atau berkaitan dengan ketentuan ini akan diselesaikan secara musyawarah atau melalui yurisdiksi pengadilan di <span class="text-slate-800">[Kota/Wilayah Pengadilan, misal: Jakarta Selatan]</span>.
-                        </p>
-                    </div>
+                <section id="pelaporan-kendala" class="scroll-mt-24">
+                    <h2>8. Pelaporan Kendala (Bug) &amp; Kontak Resmi</h2>
+                    <p>Apabila Pengguna menemukan gangguan teknis (bug), kesalahan penulisan data pada halaman Members/Veternews, atau pelanggaran terhadap Syarat dan Ketentuan ini, silakan melaporkannya melalui kanal resmi berikut:</p>
+                    <ul class="contact-list">
+                        <li><strong>Email Resmi Veterna:</strong> <a href="mailto:virtueterna28@gmail.com">virtueterna28@gmail.com</a></li>
+                        <li><strong>Instagram Resmi Angkatan:</strong> <a href="https://www.instagram.com/veterna28/" target="_blank" rel="noopener noreferrer">@veterna28</a></li>
+                        <li><strong>Laporan Teknis Developer:</strong> <a href="https://www.instagram.com/rayfin_cruise/" target="_blank" rel="noopener noreferrer">@rayfin_cruise</a> (melalui Instagram)</li>
+                    </ul>
                 </section>
 
                 <hr class="border-slate-100">
+                <section id="hukum-perubahan" class="scroll-mt-24">
+                    <h2>9. Hukum yang Berlaku dan Perubahan Ketentuan</h2>
+                    <ol class="legal-list alpha-list">
+                        <li>Syarat dan Ketentuan ini tunduk pada hukum yang berlaku di Negara Kesatuan Republik Indonesia, termasuk ketentuan mengenai Informasi dan Transaksi Elektronik (UU ITE), Pelindungan Data Pribadi (UU PDP), serta perlindungan Hak Kekayaan Intelektual.</li>
+                        <li>Pengelola berhak mengubah atau memperbarui isi dokumen ini sewaktu-waktu demi kemaslahatan bersama. Perubahan akan mulai berlaku sejak dipublikasikan di halaman ini.</li>
+                    </ol>
+                </section>
 
-                <!-- Bagian 9: Hubungi Kami -->
-                <section id="kontak" class="scroll-mt-24">
-                    <h2 class="text-xl font-semibold text-slate-900 mb-3">
-                        9. Hubungi Kami
-                    </h2>
-                    <div class="space-y-4 text-sm sm:text-base">
-                        <p>
-                            Jika Anda memiliki pertanyaan, masukan, atau memerlukan klarifikasi mengenai Syarat dan Ketentuan ini, silakan menghubungi developer melalui Instagram:
-                        </p>
-                        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-4 space-y-2 text-sm">
-                            <p><span class="font-medium text-slate-800">Instagram Developer:</span> <a href="https://www.instagram.com/rayfin_cruise/" target="_blank" rel="noopener noreferrer" class="text-slate-900 underline decoration-slate-400 hover:decoration-slate-900">@rayfin_cruise</a></p>
+                <section class="signature-section" aria-label="Pengesahan dokumen">
+                    <p class="signature-date">Mengetahui, 28 Desember 2026</p>
+                    <div class="signature-grid">
+                        <div class="signature-card">
+                            <p>Developer Website</p>
+                            <!-- Tambahkan PNG tanda tangan di assets/signature-developer.png -->
+                            <img class="signature-image" src="https://res.cloudinary.com/oce0lebd/image/upload/v1796448958/tdd_damas.png" alt="Tanda tangan Abhipraya Damas Okta Ardana" onerror="this.hidden=true">
+                            <p class="signature-name">Abhipraya Damas Okta Ardana</p>
+                        </div>
+                        <div class="signature-card">
+                            <p>Ketua Artistik</p>
+                            <!-- Tambahkan PNG tanda tangan di assets/signature-artistik.png -->
+                            <img class="signature-image" src="assets/signature-artistik.png" alt="Tanda tangan Muhammad Dzaky Nafil" onerror="this.hidden=true">
+                            <p class="signature-name">Muhammad Dzaky Nafil</p>
+                        </div>
+                        <div class="signature-card">
+                            <p>Ketua Angkatan Veterna</p>
+                            <!-- Tambahkan PNG tanda tangan di assets/signature-ketua.png -->
+                            <img class="signature-image" src="assets/signature-ketua.png" alt="Tanda tangan Muhammad Dzaky Ammar" onerror="this.hidden=true">
+                            <p class="signature-name">Muhammad Dzaky Ammar</p>
                         </div>
                     </div>
                 </section>
-
             </article>
         </div>
     </main>
 
-    <!-- Footer Sederhana -->
     <footer class="border-t border-slate-200 bg-white mt-12 py-8 print:hidden">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
-            <p>&copy; <span id="current-year">2026</span>  Virtu Eterna. web by: abhipraya Damas - Hak cipta dilindungi undang-undang.</p>
+            <p>&copy; <span id="current-year">2026</span> Virtu Eterna. Hak cipta dilindungi undang-undang.web by Abhipraya Damas</p>
             <div class="flex items-center gap-6">
-                <a href="#" class="hover:text-slate-800 transition-colors">Beranda</a>
-                <a href="#" class="hover:text-slate-800 transition-colors">Kebijakan Privasi</a>
-                <a href="#kontak" class="hover:text-slate-800 transition-colors">Kontak</a>
+                <a href="#" class="hover:text-slate-800">Beranda</a>
+                <a href="#hukum-perubahan" class="hover:text-slate-800">Syarat dan Ketentuan</a>
+                <a href="#pelaporan-kendala" class="hover:text-slate-800">Kontak</a>
             </div>
         </div>
     </footer>
 
-    <!-- Script untuk Interaktivitas Ringan -->
     <script>
-        // Set tahun berjalan secara otomatis pada footer
         document.getElementById('current-year').textContent = new Date().getFullYear();
 
-        // Fungsi untuk menyalin seluruh teks Syarat dan Ketentuan
         function copyTerms() {
-            const contentElement = document.getElementById('terms-content');
-            const textToCopy = contentElement.innerText;
-
-            // Menggunakan textarea sementara agar kompatibel dengan berbagai browser dan iframe
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = textToCopy;
-            tempTextArea.style.position = 'fixed';
-            tempTextArea.style.left = '-9999px';
-            document.body.appendChild(tempTextArea);
-            tempTextArea.select();
-
+            const content = document.getElementById('terms-content');
+            const textArea = document.createElement('textarea');
+            textArea.value = content.innerText;
+            textArea.setAttribute('readonly', '');
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
             try {
-                document.execCommand('copy');
-                showToast('Teks Syarat & Ketentuan berhasil disalin!');
-            } catch (err) {
-                showToast('Gagal menyalin teks. Silakan salin secara manual.');
+                const copied = document.execCommand('copy');
+                showToast(copied ? 'Teks Syarat dan Ketentuan berhasil disalin!' : 'Gagal menyalin. Silakan salin secara manual.');
+            } catch (error) {
+                showToast('Gagal menyalin. Silakan salin secara manual.');
             } finally {
-                document.body.removeChild(tempTextArea);
+                document.body.removeChild(textArea);
             }
         }
 
-        // Fungsi menampilkan notifikasi toast singkat
         let toastTimeout;
         function showToast(message) {
             const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toast-message');
-            
-            toastMessage.textContent = message;
+            document.getElementById('toast-message').textContent = message;
             toast.classList.remove('translate-y-20', 'opacity-0');
-            
             clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
+            toastTimeout = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
         }
 
-        // Menyoroti item Daftar Isi (Table of Contents) yang sedang aktif saat di-scroll
         document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('article section');
+            const sections = document.querySelectorAll('#terms-content section[id]');
             const navLinks = document.querySelectorAll('.toc-link');
-
-            const observerOptions = {
-                root: null,
-                rootMargin: '-20% 0px -70% 0px',
-                threshold: 0
-            };
-
             const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const id = entry.target.getAttribute('id');
-                        navLinks.forEach(link => {
-                            link.classList.remove('bg-slate-100', 'text-slate-900', 'font-medium');
-                            link.classList.add('text-slate-600');
-                            if (link.getAttribute('href') === `#${id}`) {
-                                link.classList.add('bg-slate-100', 'text-slate-900', 'font-medium');
-                                link.classList.remove('text-slate-600');
-                            }
-                        });
-                    }
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    navLinks.forEach((link) => {
+                        const active = link.getAttribute('href') === `#${entry.target.id}`;
+                        link.classList.toggle('active', active);
+                    });
                 });
-            }, observerOptions);
-
-            sections.forEach(section => observer.observe(section));
+            }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+            sections.forEach((section) => observer.observe(section));
         });
     </script>
 </body>
